@@ -1,0 +1,86 @@
+<templateSet group="BLoC">
+  <template name="blocf" value="import 'package:flutter_bloc/flutter_bloc.dart';&#10;import 'package:freezed_annotation/freezed_annotation.dart';&#10;&#10;part '$FILE$_bloc.freezed.dart';&#10;part '$FILE$_event.dart';&#10;part '$FILE$_state.dart';&#10;&#10;class $NAME$Bloc extends Bloc&lt;$NAME$Event, $NAME$State&gt; {&#10;  $NAME$Bloc() : super(const $NAME$State.initial()) {&#10;    on&lt;$NAME$Started&gt;(_onStarted);&#10;  }&#10;&#10;  Future&lt;void&gt; _onStarted(&#10;    $NAME$Started event,&#10;    Emitter&lt;$NAME$State&gt; emit,&#10;  ) async {&#10;    emit(const $NAME$State.loading());&#10;    try {&#10;      $END$&#10;      emit(const $NAME$State.success());&#10;    } on Exception catch (e) {&#10;      emit($NAME$State.failure(e.toString()));&#10;    }&#10;  }&#10;}&#10;" description="Bloc with Freezed events and state (x_bloc.dart)" toReformat="true" toShortenFQNames="true">
+    <variable name="FILE" expression="regularExpression(fileNameWithoutExtension(), &quot;_(bloc|cubit|event|state|page|test)$&quot;, &quot;&quot;)" defaultValue="" alwaysStopAt="true" />
+    <variable name="NAME" expression="regularExpression(capitalize(underscoresToCamelCase(fileNameWithoutExtension())), &quot;(Bloc|Cubit|Event|State|Page|Test)$&quot;, &quot;&quot;)" defaultValue="" alwaysStopAt="true" />
+    <context>
+      <option name="DART_TOPLEVEL" value="true" />
+    </context>
+  </template>
+  <template name="blocev" value="part of '$FILE$_bloc.dart';&#10;&#10;@freezed&#10;sealed class $NAME$Event with _$$$NAME$Event {&#10;  const factory $NAME$Event.started() = $NAME$Started;$END$&#10;}&#10;" description="Freezed events (x_event.dart)" toReformat="true" toShortenFQNames="true">
+    <variable name="FILE" expression="regularExpression(fileNameWithoutExtension(), &quot;_(bloc|cubit|event|state|page|test)$&quot;, &quot;&quot;)" defaultValue="" alwaysStopAt="true" />
+    <variable name="NAME" expression="regularExpression(capitalize(underscoresToCamelCase(fileNameWithoutExtension())), &quot;(Bloc|Cubit|Event|State|Page|Test)$&quot;, &quot;&quot;)" defaultValue="" alwaysStopAt="true" />
+    <context>
+      <option name="DART_TOPLEVEL" value="true" />
+    </context>
+  </template>
+  <template name="blocst" value="part of '$FILE$_bloc.dart';&#10;&#10;@freezed&#10;sealed class $NAME$State with _$$$NAME$State {&#10;  const factory $NAME$State.initial() = $NAME$Initial;&#10;  const factory $NAME$State.loading() = $NAME$Loading;&#10;  const factory $NAME$State.success() = $NAME$Success;&#10;  const factory $NAME$State.failure(String message) = $NAME$Failure;$END$&#10;}&#10;" description="Freezed state (x_state.dart)" toReformat="true" toShortenFQNames="true">
+    <variable name="FILE" expression="regularExpression(fileNameWithoutExtension(), &quot;_(bloc|cubit|event|state|page|test)$&quot;, &quot;&quot;)" defaultValue="" alwaysStopAt="true" />
+    <variable name="NAME" expression="regularExpression(capitalize(underscoresToCamelCase(fileNameWithoutExtension())), &quot;(Bloc|Cubit|Event|State|Page|Test)$&quot;, &quot;&quot;)" defaultValue="" alwaysStopAt="true" />
+    <context>
+      <option name="DART_TOPLEVEL" value="true" />
+    </context>
+  </template>
+  <template name="blocon" value="Future&lt;void&gt; _on$EVENT$($EVENT$ event, Emitter&lt;$STATE$&gt; emit) async {&#10;  $END$&#10;}&#10;" description="on&lt;Event&gt; handler method" toReformat="true" toShortenFQNames="true">
+    <variable name="EVENT" expression="" defaultValue="" alwaysStopAt="true" />
+    <variable name="STATE" expression="" defaultValue="" alwaysStopAt="true" />
+    <context>
+      <option name="DART" value="true" />
+    </context>
+  </template>
+  <template name="cubitf" value="import 'package:flutter_bloc/flutter_bloc.dart';&#10;import 'package:freezed_annotation/freezed_annotation.dart';&#10;&#10;part '$FILE$_cubit.freezed.dart';&#10;&#10;@freezed&#10;abstract class $NAME$State with _$$$NAME$State {&#10;  const factory $NAME$State({@Default(false) bool isLoading}) = _$NAME$State;&#10;}&#10;&#10;class $NAME$Cubit extends Cubit&lt;$NAME$State&gt; {&#10;  $NAME$Cubit() : super(const $NAME$State());$END$&#10;}&#10;" description="Cubit with Freezed state (x_cubit.dart)" toReformat="true" toShortenFQNames="true">
+    <variable name="FILE" expression="regularExpression(fileNameWithoutExtension(), &quot;_(bloc|cubit|event|state|page|test)$&quot;, &quot;&quot;)" defaultValue="" alwaysStopAt="true" />
+    <variable name="NAME" expression="regularExpression(capitalize(underscoresToCamelCase(fileNameWithoutExtension())), &quot;(Bloc|Cubit|Event|State|Page|Test)$&quot;, &quot;&quot;)" defaultValue="" alwaysStopAt="true" />
+    <context>
+      <option name="DART_TOPLEVEL" value="true" />
+    </context>
+  </template>
+  <template name="blocpage" value="class $NAME$Page extends StatelessWidget {&#10;  const $NAME$Page({super.key});&#10;&#10;  @override&#10;  Widget build(BuildContext context) {&#10;    return BlocProvider(&#10;      create: (_) =&gt; getIt&lt;$NAME$Bloc&gt;()..add(const $NAME$Event.started()),&#10;      child: const _$NAME$View(),&#10;    );&#10;  }&#10;}&#10;&#10;class _$NAME$View extends StatelessWidget {&#10;  const _$NAME$View();&#10;&#10;  @override&#10;  Widget build(BuildContext context) {&#10;    return Scaffold(&#10;      appBar: AppBar(title: const Text('$NAME$')),&#10;      body: BlocBuilder&lt;$NAME$Bloc, $NAME$State&gt;(&#10;        builder: (context, state) =&gt; switch (state) {&#10;          $NAME$Initial() || $NAME$Loading() =&gt; const Center(&#10;            child: CircularProgressIndicator(),&#10;          ),&#10;          $NAME$Success() =&gt; const SizedBox.shrink(),&#10;          $NAME$Failure(:final message) =&gt; Center(child: Text(message)),&#10;        },&#10;      ),&#10;    );&#10;  }&#10;}&#10;" description="Page with BlocProvider and a view" toReformat="true" toShortenFQNames="true">
+    <variable name="NAME" expression="regularExpression(capitalize(underscoresToCamelCase(fileNameWithoutExtension())), &quot;(Bloc|Cubit|Event|State|Page|Test)$&quot;, &quot;&quot;)" defaultValue="" alwaysStopAt="true" />
+    <context>
+      <option name="DART_TOPLEVEL" value="true" />
+    </context>
+  </template>
+  <template name="blocb" value="BlocBuilder&lt;$BLOC$, $STATE$&gt;(&#10;  builder: (context, state) {&#10;    return $END$;&#10;  },&#10;)" description="BlocBuilder" toReformat="true" toShortenFQNames="true">
+    <variable name="BLOC" expression="" defaultValue="" alwaysStopAt="true" />
+    <variable name="STATE" expression="" defaultValue="" alwaysStopAt="true" />
+    <context>
+      <option name="DART" value="true" />
+    </context>
+  </template>
+  <template name="blocl" value="BlocListener&lt;$BLOC$, $STATE$&gt;(&#10;  listener: (context, state) {&#10;    $END$&#10;  },&#10;  child: $CHILD$,&#10;)" description="BlocListener" toReformat="true" toShortenFQNames="true">
+    <variable name="BLOC" expression="" defaultValue="" alwaysStopAt="true" />
+    <variable name="STATE" expression="" defaultValue="" alwaysStopAt="true" />
+    <variable name="CHILD" expression="" defaultValue="" alwaysStopAt="true" />
+    <context>
+      <option name="DART" value="true" />
+    </context>
+  </template>
+  <template name="blocc" value="BlocConsumer&lt;$BLOC$, $STATE$&gt;(&#10;  listener: (context, state) {},&#10;  builder: (context, state) {&#10;    return $END$;&#10;  },&#10;)" description="BlocConsumer" toReformat="true" toShortenFQNames="true">
+    <variable name="BLOC" expression="" defaultValue="" alwaysStopAt="true" />
+    <variable name="STATE" expression="" defaultValue="" alwaysStopAt="true" />
+    <context>
+      <option name="DART" value="true" />
+    </context>
+  </template>
+  <template name="blocsel" value="BlocSelector&lt;$BLOC$, $STATE$, $VALUE$&gt;(&#10;  selector: (state) =&gt; $END$,&#10;  builder: (context, value) {&#10;    return const SizedBox.shrink();&#10;  },&#10;)" description="BlocSelector" toReformat="true" toShortenFQNames="true">
+    <variable name="BLOC" expression="" defaultValue="" alwaysStopAt="true" />
+    <variable name="STATE" expression="" defaultValue="" alwaysStopAt="true" />
+    <variable name="VALUE" expression="" defaultValue="" alwaysStopAt="true" />
+    <context>
+      <option name="DART" value="true" />
+    </context>
+  </template>
+  <template name="blocadd" value="context.read&lt;$BLOC$&gt;().add(const $EVENT$());$END$" description="context.read&lt;Bloc&gt;().add()" toReformat="true" toShortenFQNames="true">
+    <variable name="BLOC" expression="" defaultValue="" alwaysStopAt="true" />
+    <variable name="EVENT" expression="" defaultValue="" alwaysStopAt="true" />
+    <context>
+      <option name="DART_STATEMENT" value="true" />
+    </context>
+  </template>
+  <template name="bloctestf" value="blocTest&lt;$NAME$Bloc, $NAME$State&gt;(&#10;  'emits loading then success',&#10;  build: () =&gt; $NAME$Bloc(),&#10;  act: (bloc) =&gt; bloc.add(const $NAME$Event.started()),&#10;  expect: () =&gt; const [$NAME$State.loading(), $NAME$State.success()],&#10;);$END$" description="blocTest" toReformat="true" toShortenFQNames="true">
+    <variable name="NAME" expression="" defaultValue="" alwaysStopAt="true" />
+    <context>
+      <option name="DART_STATEMENT" value="true" />
+    </context>
+  </template>
+</templateSet>

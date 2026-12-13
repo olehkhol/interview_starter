@@ -1,0 +1,32 @@
+<templateSet group="Freezed">
+  <template name="fdata" value="import 'package:freezed_annotation/freezed_annotation.dart';&#10;&#10;part '$FILE$.freezed.dart';&#10;part '$FILE$.g.dart';&#10;&#10;@freezed&#10;abstract class $NAME$ with _$$$NAME$ {&#10;  const factory $NAME$({&#10;    required String id,$END$&#10;  }) = _$NAME$;&#10;&#10;  factory $NAME$.fromJson(Map&lt;String, dynamic&gt; json) =&gt;&#10;      _$$$NAME$FromJson(json);&#10;}&#10;" description="Freezed model with JSON" toReformat="true" toShortenFQNames="true">
+    <variable name="FILE" expression="fileNameWithoutExtension()" defaultValue="" alwaysStopAt="true" />
+    <variable name="NAME" expression="capitalize(underscoresToCamelCase(fileNameWithoutExtension()))" defaultValue="" alwaysStopAt="true" />
+    <context>
+      <option name="DART_TOPLEVEL" value="true" />
+    </context>
+  </template>
+  <template name="fclass" value="import 'package:freezed_annotation/freezed_annotation.dart';&#10;&#10;part '$FILE$.freezed.dart';&#10;&#10;@freezed&#10;abstract class $NAME$ with _$$$NAME$ {&#10;  const factory $NAME$({&#10;    required String id,$END$&#10;  }) = _$NAME$;&#10;}&#10;" description="Freezed class without JSON" toReformat="true" toShortenFQNames="true">
+    <variable name="FILE" expression="fileNameWithoutExtension()" defaultValue="" alwaysStopAt="true" />
+    <variable name="NAME" expression="capitalize(underscoresToCamelCase(fileNameWithoutExtension()))" defaultValue="" alwaysStopAt="true" />
+    <context>
+      <option name="DART_TOPLEVEL" value="true" />
+    </context>
+  </template>
+  <template name="funion" value="@freezed&#10;sealed class $NAME$ with _$$$NAME$ {&#10;  const factory $NAME$.$FIRST$() = $NAME$$FIRSTCLASS$;&#10;  const factory $NAME$.$SECOND$() = $NAME$$SECONDCLASS$;$END$&#10;}&#10;" description="Freezed sealed union" toReformat="true" toShortenFQNames="true">
+    <variable name="NAME" expression="" defaultValue="" alwaysStopAt="true" />
+    <variable name="FIRST" expression="" defaultValue="" alwaysStopAt="true" />
+    <variable name="SECOND" expression="" defaultValue="" alwaysStopAt="true" />
+    <variable name="FIRSTCLASS" expression="capitalize(FIRST)" defaultValue="" alwaysStopAt="false" />
+    <variable name="SECONDCLASS" expression="capitalize(SECOND)" defaultValue="" alwaysStopAt="false" />
+    <context>
+      <option name="DART_TOPLEVEL" value="true" />
+    </context>
+  </template>
+  <template name="fpart" value="part '$FILE$.freezed.dart';&#10;part '$FILE$.g.dart';$END$" description="part directives for Freezed and JSON" toReformat="true" toShortenFQNames="true">
+    <variable name="FILE" expression="fileNameWithoutExtension()" defaultValue="" alwaysStopAt="true" />
+    <context>
+      <option name="DART_TOPLEVEL" value="true" />
+    </context>
+  </template>
+</templateSet>
