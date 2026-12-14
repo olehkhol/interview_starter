@@ -12,7 +12,7 @@ lib/
 
 ```
 flutter pub get
-dart run build_runner watch -d
+dart run build_runner watch
 flutter run --dart-define=BASE_URL=https://example.com
 ```
 
