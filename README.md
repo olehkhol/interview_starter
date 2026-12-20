@@ -39,3 +39,8 @@ flutter run --dart-define=BASE_URL=https://example.com
 `blocpage` needs the BLoC registered in `core/di/injector.dart`, and its imports
 added with Alt+Enter. Import `package:material_ui/material_ui.dart`, not
 `package:flutter/material.dart`, which is deprecated.
+
+## Docs (in Ukrainian)
+
+- `docs/bloc_flow.md`, `docs/cubit_flow.md` - Mermaid sequence diagrams of the Bloc and Cubit flows.
+- `docs/codelab_product_search.md` - a step-by-step codelab: product search with pagination, loading/empty/error states and a details screen, on this stack.
