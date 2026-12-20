@@ -44,3 +44,4 @@ added with Alt+Enter. Import `package:material_ui/material_ui.dart`, not
 
 - `docs/bloc_flow.md`, `docs/cubit_flow.md` - Mermaid sequence diagrams of the Bloc and Cubit flows.
 - `docs/codelab_product_search.md` - a step-by-step codelab: product search with pagination, loading/empty/error states and a details screen, on this stack.
+- `practice/feature_flags` - a small standalone Dart project for typing practice (primary constructors, Dart 3.13+). It is excluded from the app analysis.
